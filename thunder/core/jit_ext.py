@@ -528,7 +528,7 @@ def torch_nn_ModuleList_getitem_lookaside(self, idx):
 
         modules = _interpret_call(impl, self, idx)
         if modules is INTERPRETER_SIGNALS.EXCEPTION_RAISED:
-            return module_list
+            return modules
         res = _interpret_call(lambda self: self.__class__(), self)
         if res is INTERPRETER_SIGNALS.EXCEPTION_RAISED:
             return res

@@ -414,9 +414,9 @@ class TraceSubstitutionProcessor:
                         )
                     except AssertionError as e:
                         raise RuntimeError(
-                            f"Error while assigning the result of dispatched function {prim_func} to the output of the original symbol {bsym}."
+                            f"Error while assigning the replacement result to the output of the original symbol {bsym}."
                             " This is likely due to a mismatch in the number of outputs."
-                            f" The original symbol has {len(bsym.output)} outputs and the dispatched function has {len(sequencify(result))} outputs."
+                            f" The original symbol has {len(bsym.output)} outputs and the replacement has {len(sequencify(result))} outputs."
                         ) from e
 
         return self.new_trace, tree_map(self.read, self.trace.output)

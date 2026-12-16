@@ -1875,10 +1875,10 @@ def test_no_grad_region_split():
 # Ref: https://github.com/Lightning-AI/lightning-thunder/issues/2420
 def test_splitter_with_symint_node():
     class GraphModule(torch.nn.Module):
-        def forward(self, L_self_cumulative_length_1_: "Sym(s27)"):
+        def forward(self, L_self_cumulative_length_1_: "Sym(s27)"):  # noqa: F821
             l_self_cumulative_length_1_ = L_self_cumulative_length_1_
 
-            add: "Sym(s27 + 1)" = l_self_cumulative_length_1_ + 1
+            add: "Sym(s27 + 1)" = l_self_cumulative_length_1_ + 1  # noqa: F821
             l_self_cumulative_length_1_ = None
             return (add,)
 
