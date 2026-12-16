@@ -29,6 +29,7 @@ if TYPE_CHECKING:
     from thunder.core.symbol import BoundSymbol
     from thunder.core.trace import TraceCtx
     from thunder.core.trace import VariableInterface
+    from thunder.core.utils import ProxyDict
 
 
 __all__ = [

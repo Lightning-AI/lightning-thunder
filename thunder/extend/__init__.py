@@ -4,7 +4,7 @@ import itertools
 import os
 import sys
 from types import ModuleType
-from typing import Any
+from typing import Any, TYPE_CHECKING
 
 import torch.cuda
 
@@ -15,6 +15,9 @@ from thunder.core.pytree import tree_map
 from thunder.core.symbol import Symbol, BoundSymbol, default_python_printer
 from thunder.core.trace import TraceCtx
 from thunder.core.vjp_utils import disable_caching_split_forward_and_backward
+
+if TYPE_CHECKING:
+    from thunder.executors.utils import Region
 
 __all__ = [
     "register_executor",
@@ -228,7 +231,7 @@ class FusionExecutor(Executor):
     def fusion_pass(self, trace: TraceCtx) -> TraceCtx:
         raise NotImplementedError
 
-    def fuse(self, region: "Region", fusion_counter: int) -> BoundSymbol:  # type: ignore (circular import)
+    def fuse(self, region: "Region", fusion_counter: int) -> BoundSymbol:
         raise NotImplementedError
 
     def register_supported(

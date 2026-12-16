@@ -660,6 +660,7 @@ class FSDPDDPHybridTest(DistributedParallelTestCase):
         torch.manual_seed(1337)
 
         mesh = torch.distributed.device_mesh.init_device_mesh("cuda", (2, 2), mesh_dim_names=("ddp", "fsdp"))
+        fsdp_rank = mesh.get_local_rank("fsdp")
 
         with torch.device("cuda"):
             m = torch.nn.Sequential(torch.nn.Linear(256, 256), torch.nn.ReLU(), torch.nn.Linear(256, 256))
@@ -669,6 +670,7 @@ class FSDPDDPHybridTest(DistributedParallelTestCase):
 
         jm = thunder.compile(m, plugins=[plugin])
         res = jm(inp)
+        go = torch.randn_like(res)
         grads = torch.autograd.grad(res, jm.parameters(), go)
         ref = m(inp)
         ref_grads = torch.autograd.grad(ref, m.parameters(), go)

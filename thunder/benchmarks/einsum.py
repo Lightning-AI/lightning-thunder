@@ -4,7 +4,7 @@ from collections.abc import Sequence
 import pytest
 import thunder
 
-from thunder.benchmarks import EinsumBenchmark
+from thunder.benchmarks import Benchmark, EinsumBenchmark
 from thunder.benchmarks.targets import (
     make_setup,
     fwd_executors,

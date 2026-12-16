@@ -494,7 +494,7 @@ def test_delete_deref(jit):
         def bar(a):
             nonlocal value
             del value
-            return a + b + value
+            return a + b + value  # noqa: F821
 
         return bar(a + 1)
 
@@ -2318,7 +2318,7 @@ def test_use_of_deleted_raises_correctly(jit):
         b = a
         del b
         assert a == 5
-        b + a
+        b + a  # noqa: F821
         return a
 
     jfoo = jit(foo)
@@ -2332,7 +2332,7 @@ def test_delete_fast(jit):
         b = a
         del b
         assert a == 5
-        b + a
+        b + a  # noqa: F821
         return a
 
     jfoo = jit(foo)
@@ -2349,7 +2349,7 @@ def test_delete_global(jit):
         y = x
         del x
         assert y == 5
-        return a + x
+        return a + x  # noqa: F821
 
     jfoo = jit(foo)
 

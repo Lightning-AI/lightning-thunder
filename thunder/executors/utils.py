@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from enum import Enum
 from contextlib import contextmanager
+from typing import TYPE_CHECKING
 
 import torch
 from looseversion import LooseVersion
@@ -13,6 +14,11 @@ from thunder.core.prims import PrimIDs
 from thunder.core.transform_common import order_proxies
 from torch._subclasses.fake_tensor import FakeTensor, FakeTensorMode
 from thunder.core.compile_data import get_compile_option
+
+if TYPE_CHECKING:
+    from thunder.core import dtypes
+    from thunder.core.proxies import TensorProxy
+    from thunder.torch import TensorLike
 
 
 try:
