@@ -31,7 +31,7 @@ We recommend reading the document **sequentially**!
 Primitives
 ----------
 The *lowest* level is the primitive operations, defined in `thunder/core/prims.py <https://github.com/Lightning-AI/lightning-thunder/blob/main/thunder/core/prims.py>`_.
-Primitive operations, as seen in the `Representing operations <../advanced/inside_thunder.rst#representing-operations>`__ section,
+Primitive operations, as seen in the `Representing operations <inside_thunder.html#representing-operations>`__ section,
 describe all the computation performed, and they are intended to be as simple as possible so that
 executors like `nvFuser <https://github.com/NVIDIA/Fuser>`_ find it easy to manipulate them.
 *Thunder's* primitives are similar to `PyTorch’s <https://pytorch.org>`_
