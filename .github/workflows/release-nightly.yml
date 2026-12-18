@@ -17,6 +17,7 @@ defaults:
 jobs:
   releasing-nightly:
     runs-on: ubuntu-22.04
+    environment: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'release' || '' }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
