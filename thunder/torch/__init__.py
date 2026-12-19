@@ -772,7 +772,7 @@ def tensor(
     # TODO: Support torch.Tensor/np.ndarray as input similar to `torch.tensor`
     utils.check(
         isinstance(seq_or_number, (Number, Sequence)),
-        lambda: f"Currently only directly constructing tensors with a single number or a Sequence of numbers is supported, but received {n}",
+        lambda: f"Currently only directly constructing tensors with a single number or a Sequence of numbers is supported, but received {type(seq_or_number)}",
         exception_type=NotImplementedError,
     )
     utils.check(
@@ -1773,7 +1773,7 @@ def exp2_(a):
 
 # fake out of place variant
 @torchsymbol(id="exponential")
-def exponential(a: Tensor, rate: float = 1, *, generator: None | torch.Generator = None) -> Tensor:
+def exponential(a: TensorLike, rate: float = 1, *, generator: None | torch.Generator = None) -> TensorLike:
     utils.check(
         generator is None,
         lambda: "exponential: generator is not None which is currently unsupported",
@@ -1801,7 +1801,7 @@ def exponential(a: Tensor, rate: float = 1, *, generator: None | torch.Generator
 
 
 @torchsymbol(torch.Tensor.exponential_, id="exponential_", is_method=True, tags=(prims.OpTags.IN_PLACE,))
-def exponential_(a: Tensor, rate: float = 1, *, generator: None | torch.Generator = None) -> Tensor:
+def exponential_(a: TensorLike, rate: float = 1, *, generator: None | torch.Generator = None) -> TensorLike:
     return _copy_(a, exponential(a, rate=rate, generator=generator))
 
 
@@ -3453,13 +3453,13 @@ def topk(
 
 
 @torchsymbol(torch.atleast_1d, is_method=True)
-def atleast_1d(*args: Union[TensorLike, Sequence[TensorLike]]) -> Union[TensorLike, tuple[TensorLike, ...]]:
+def atleast_1d(*args: TensorLike | Sequence[TensorLike]) -> TensorLike | tuple[TensorLike, ...]:
     res = tuple(a if a.ndim >= 1 else unsqueeze(a, 0) for a in args)
     return res if len(res) > 1 else res[0]
 
 
 @torchsymbol(torch.atleast_2d, is_method=True)
-def atleast_2d(*args: Union[TensorLike, Sequence[TensorLike]]) -> Union[TensorLike, tuple[TensorLike, ...]]:
+def atleast_2d(*args: TensorLike | Sequence[TensorLike]) -> TensorLike | tuple[TensorLike, ...]:
     def _unsqueeze_atleast(a):
         if a.ndim == 0:
             return a.unsqueeze(0).unsqueeze(1)
@@ -3472,7 +3472,7 @@ def atleast_2d(*args: Union[TensorLike, Sequence[TensorLike]]) -> Union[TensorLi
 
 
 @torchsymbol(torch.atleast_3d, is_method=True)
-def atleast_3d(*args: Union[TensorLike, Sequence[TensorLike]]) -> Union[TensorLike, tuple[TensorLike, ...]]:
+def atleast_3d(*args: TensorLike | Sequence[TensorLike]) -> TensorLike | tuple[TensorLike, ...]:
     def _unsqueeze_atleast(a):
         if a.ndim == 0:
             return a.reshape(1, 1, 1)
@@ -3872,7 +3872,7 @@ def einsum(equation: str, *operands: TensorLike | Sequence[TensorLike]) -> Tenso
         # This allows to construct a broadcastable diagonal mask
         # in a single call (per unique dim length)
         # hence reducing the number of kernel calls.
-        diag_groups: Dict[int, list[int]] = {}
+        diag_groups: dict[int, list[int]] = {}
 
         for label, count in counts.items():
             # Process only repeated labels.

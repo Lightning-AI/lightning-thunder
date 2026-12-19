@@ -333,24 +333,24 @@ def test_find_fusion_producer_consumer_pairs_multiple_producers(executor, device
     from torch.nn.functional import layer_norm, linear
 
     def func(
-        t0: "f32[2, 2, 2, 2]",
-        t1: "f32[4, 4]",
-        x: "f32[2, 2, 4]",
-        t2: "f32[4]",
-        t3: "f32[2, 4]",
-        t4: "f32[4, 2]",
-        t5: "f32[4]",
-        t6: "f32[2, 4]",
+        t0: "f32[2, 2, 2, 2]",  # noqa: F821
+        t1: "f32[4, 4]",  # noqa: F821
+        x: "f32[2, 2, 4]",  # noqa: F821
+        t2: "f32[4]",  # noqa: F821
+        t3: "f32[2, 4]",  # noqa: F821
+        t4: "f32[4, 2]",  # noqa: F821
+        t5: "f32[4]",  # noqa: F821
+        t6: "f32[2, 4]",  # noqa: F821
     ):
-        y_1: "f32[2, 2, 4]" = t0.view(2, 2, 4)
-        linear_1: "f32[2, 2, 4]" = linear(y_1, t1, None)
-        x_1: "f32[2, 2, 4]" = x + linear_1
-        layer_norm_1: "f32[2, 2, 4]" = layer_norm(x_1, (4,), t2, None, 1e-05)
-        linear_2: "f32[2, 2, 2]" = linear(layer_norm_1, t3, None)
-        linear_3: "f32[2, 2, 4]" = linear(linear_2, t4, None)
-        x_2: "f32[2, 2, 4]" = x_1 + linear_3
-        layer_norm_2: "f32[2, 2, 4]" = layer_norm(x_2, (4,), t5, None, 1e-05)
-        linear_4: "f32[2, 2, 2]" = linear(layer_norm_2, t6, None)
+        y_1: "f32[2, 2, 4]" = t0.view(2, 2, 4)  # noqa: F821
+        linear_1: "f32[2, 2, 4]" = linear(y_1, t1, None)  # noqa: F821
+        x_1: "f32[2, 2, 4]" = x + linear_1  # noqa: F821
+        layer_norm_1: "f32[2, 2, 4]" = layer_norm(x_1, (4,), t2, None, 1e-05)  # noqa: F821
+        linear_2: "f32[2, 2, 2]" = linear(layer_norm_1, t3, None)  # noqa: F821
+        linear_3: "f32[2, 2, 4]" = linear(linear_2, t4, None)  # noqa: F821
+        x_2: "f32[2, 2, 4]" = x_1 + linear_3  # noqa: F821
+        layer_norm_2: "f32[2, 2, 4]" = layer_norm(x_2, (4,), t5, None, 1e-05)  # noqa: F821
+        linear_4: "f32[2, 2, 2]" = linear(layer_norm_2, t6, None)  # noqa: F821
         split_1 = linear_4.split(4, dim=2)
         return split_1
 

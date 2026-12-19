@@ -1,3 +1,5 @@
+from typing import TYPE_CHECKING
+
 from thunder.core.proxies import TensorProxy, AnyProxy, _infer_tensor_properties
 from thunder.core.proxies import proxy
 import thunder.core.devices as devices
@@ -8,6 +10,11 @@ from thunder.torch.experimental.dtensor_utils import run_only_if_distributed_is_
 
 if torch.distributed.is_available():
     from torch.distributed._tensor import DTensor
+
+if TYPE_CHECKING:
+    from collections.abc import Sequence
+    from torch.distributed.device_mesh import DeviceMesh
+    from torch.distributed.tensor import Placement
 
 
 # Inherit from TensorProxy as DTensor also supports
@@ -88,8 +95,8 @@ class DTensorProxy(TensorProxy):
 
     def redistribute(
         self,
-        device_mesh: "Optional[DeviceMesh]" = None,
-        placements: "Optional[Sequence[Placement]]" = None,
+        device_mesh: "DeviceMesh | None" = None,
+        placements: "Sequence[Placement] | None" = None,
         *,
         async_op: bool = False,
     ) -> "DTensor":
@@ -98,7 +105,7 @@ class DTensorProxy(TensorProxy):
         res = dtensor_torch_and_prims.dtensor_redistribute_prim(self, device_mesh, placements, async_op=async_op)
         return res
 
-    def to_local(self, *, grad_placements: "Optional[Sequence[Placement]]" = None):
+    def to_local(self, *, grad_placements: "Sequence[Placement] | None" = None):
         import thunder.torch.experimental.dtensor_torch_and_prims as dtensor_torch_and_prims
 
         res = dtensor_torch_and_prims.dtensor_to_local_prim(self, grad_placements=grad_placements)

@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from numbers import Number
     from typing import Any
+    from thunder.core.proxies import NumberProxy
 
 
 __all__ = [
