@@ -2944,9 +2944,7 @@ def _iota_meta(
     utils.check(not utils.is_boolean_dtype(dtype), lambda: f"dtype={dtype} was not a non-boolean dtype")
     utils.check(length >= 0, lambda: f"length={length} was not weakly positive")
 
-    shape = () if length == 0 else (length,)
-
-    return TensorProxy(shape=shape, device=device, dtype=dtype)
+    return TensorProxy(shape=(length,), device=device, dtype=dtype)
 
 
 iota = make_prim(PrimIDs.IOTA, "iota", meta=_iota_meta)

@@ -3916,20 +3916,6 @@ diagonal_opinfo = OpInfo(
     ltorch.diagonal,
     sample_input_generator=diagonal_sample_generator,
     torch_reference=torch.diagonal,
-    test_directives=(
-        # thunder.torch.diagonal meta function is not correctly implemented for
-        # input case ((1, 2, 0, 3), -1, 0, -1)
-        DecorateInfo(pytest.mark.xfail(strict=True), "test_vjp_correctness"),
-        # See: [Fix runtime-trace shape/dtype/device mismatch]
-        # In https://github.com/Lightning-AI/lightning-thunder/pull/2069,
-        # torch-consistency test checks the parity of shape/dtype/device
-        # between runtime and trace. This needs to be a temporary decorator
-        # and we are working on resolving the mismatches.
-        DecorateInfo(
-            pytest.mark.xfail(strict=True),
-            "test_core_vs_torch_consistency",
-        ),
-    ),
 )
 shape_ops.append(diagonal_opinfo)
 
@@ -6668,6 +6654,7 @@ def arange_sample_generator(op, device, dtype, requires_grad, **kwargs):
         (0, 1, 2),
         (-5, -8, -1),
         (-3, 11, 3),
+        (3, 3, 1),  # Empty output
     )
     extra_cases = ()
 
