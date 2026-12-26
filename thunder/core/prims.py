@@ -61,8 +61,8 @@ def register_method(method_name: str, method: Callable, /) -> None:
     _method_name_to_fn_map[method_name] = method
 
 
-from thunder.core.symbol import Symbol, BoundSymbol, default_python_printer
-from thunder.core.proxies import (
+from thunder.core.symbol import Symbol, BoundSymbol, default_python_printer  # noqa: E402
+from thunder.core.proxies import (  # noqa: E402
     CollectionProxy,
     ListProxy,
     TensorProxy,
@@ -77,14 +77,14 @@ from thunder.core.proxies import (
     AnyProxy,
     IntegerProxy,
 )
-import thunder.core.codeutils as codeutils
-from thunder.core.codeutils import Printable
-import thunder.core.utils as utils
-import thunder.core.baseutils as baseutils
-import thunder.core.devices as devices
-import thunder.core.dtypes as dtypes
-from thunder.core.pytree import tree_flatten
-from thunder.core.langctxs import LanguageContext, register_langctx, Languages
+import thunder.core.codeutils as codeutils  # noqa: E402
+from thunder.core.codeutils import Printable  # noqa: E402
+import thunder.core.utils as utils  # noqa: E402
+import thunder.core.baseutils as baseutils  # noqa: E402
+import thunder.core.devices as devices  # noqa: E402
+import thunder.core.dtypes as dtypes  # noqa: E402
+from thunder.core.pytree import tree_flatten  # noqa: E402
+from thunder.core.langctxs import LanguageContext, register_langctx, Languages  # noqa: E402
 
 #
 # Primitives and helpers for defining them

@@ -10,7 +10,7 @@ from thunder.tests.opinfos import get_opinfo
 from thunder.core.transforms import grad
 
 xentropy_cuda = pytest.importorskip("xentropy_cuda")
-from thunder.executors.apexex import apex_ex
+from thunder.executors.apexex import apex_ex  # noqa: E402
 
 
 @pytest.mark.parametrize("dtype", [torch.float32], ids=("float32",))

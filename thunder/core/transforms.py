@@ -14,6 +14,7 @@ import dataclasses
 
 import thunder.core.utils as utils
 from thunder.core import dtypes, prims
+from thunder.core.prims import PrimIDs as pids, get_grad, put_grad
 from thunder.core.devices import Device
 from thunder.core.trace_interpreter import (
     interpret_trace as eval_trace,
@@ -633,7 +634,6 @@ def register_grad(sym_or_id: Symbol | Any, gradfn: Callable) -> None:
 
 
 # Grad functions for prims
-from thunder.core.prims import PrimIDs as pids, get_grad, put_grad
 
 
 # A generalization of prims.put_grad to pytrees

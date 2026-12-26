@@ -9,6 +9,7 @@ import fdm
 import numpy as np
 import pytest
 import torch
+from torch.testing import assert_close
 
 import thunder
 import thunder.core.dtypes as dtypes
@@ -17,7 +18,7 @@ import thunder.core.devices as devices
 from thunder import torch as ltorch
 from thunder.core.dtypes import is_exact_dtype, to_dtype as thunder_dtype
 from thunder.core.pytree import tree_map, tree_flatten
-from thunder.core.transforms import vjp, grad, check_bsym_for_vjp
+from thunder.core.transforms import vjp, grad, check_bsym_for_vjp, populate_grads, clear_grads, extract_grads, put_grad, get_grad
 from thunder.core.utils import flatten_func, is_cpu_scalar_tensor
 from thunder.tests.framework import (
     instantiate,
@@ -1597,10 +1598,6 @@ def test_phantom_grad_vs_torch_consistency(op, device: str, dtype: dtypes.dtype,
 
         if result is not None:
             return result
-
-
-from torch.testing import assert_close
-from thunder.core.transforms import populate_grads, clear_grads, extract_grads, put_grad, get_grad
 
 
 @instantiate(dtypes=(thunder.float32,))

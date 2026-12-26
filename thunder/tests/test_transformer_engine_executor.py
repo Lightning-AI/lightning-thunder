@@ -15,11 +15,11 @@ transformer_engine_module = pytest.importorskip(
     "transformer_engine", reason="transformer_engine was not found, skipping the tests."
 )
 
-from thunder.executors.transformer_engineex import transformer_engine_ex, TransformerEngineTransform
+from thunder.executors.transformer_engineex import transformer_engine_ex, TransformerEngineTransform  # noqa: E402
 
-import transformer_engine
-from transformer_engine.common import recipe
-import transformer_engine.pytorch as te
+import transformer_engine  # noqa: E402
+from transformer_engine.common import recipe  # noqa: E402
+import transformer_engine.pytorch as te  # noqa: E402
 
 # FP8 is supported on compute arch 8.9 onwards.
 # MXFP8 is supported on compute arch 10.0 onwards.

@@ -14,12 +14,6 @@ from optree import tree_flatten
 import torch
 from torch import Tensor
 
-IS_TORCH_DISTRIBUTED_AVAILABLE = torch.distributed.is_available()
-if IS_TORCH_DISTRIBUTED_AVAILABLE:
-    from torch.distributed.tensor import DTensor
-    from torch.distributed.tensor.placement_types import Placement, Shard
-    import torch.distributed as dist
-
 import thunder.core.dtypes as dtypes
 import thunder.torch as ltorch
 from thunder.torch import TensorLike
@@ -67,11 +61,6 @@ from thunder.executors.passes import update_fusion_call_ctx
 from thunder.extend import FUEL_LEVEL, FusionExecutor, register_executor
 from thunder.executors.nvfuserex import nvfuser_version
 
-
-# NOTE This impl file is here because nvFuser may not be available, so it's imported conditionally
-#   by nvfuserex.py when nvFuser is available.
-
-DTENSOR_SUPPORTED_VERSION = LooseVersion("0.2.28")
 import nvfuser_direct as nvfuser
 from nvfuser_direct import (
     DataType,
@@ -81,6 +70,17 @@ from nvfuser_direct import (
     execute_with_dtensors,
     compute_tensor_descriptor as nv_compute_td,
 )
+
+IS_TORCH_DISTRIBUTED_AVAILABLE = torch.distributed.is_available()
+if IS_TORCH_DISTRIBUTED_AVAILABLE:
+    from torch.distributed.tensor import DTensor
+    from torch.distributed.tensor.placement_types import Placement, Shard
+    import torch.distributed as dist
+
+# NOTE This impl file is here because nvFuser may not be available, so it's imported conditionally
+#   by nvfuserex.py when nvFuser is available.
+
+DTENSOR_SUPPORTED_VERSION = LooseVersion("0.2.28")
 
 #
 # Helper functions

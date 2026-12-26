@@ -16,8 +16,8 @@ from thunder.tests.opinfos import get_opinfo, OpInfo, SampleInput
 from thunder.tests.test_grad import _make_differentiable_wrapper
 
 cudnn = pytest.importorskip("cudnn")
-from thunder.executors.cudnn_layernormex import cudnn_layernorm_ex
-from thunder.executors.cudnnex import cudnn_ex
+from thunder.executors.cudnn_layernormex import cudnn_layernorm_ex  # noqa: E402
+from thunder.executors.cudnnex import cudnn_ex  # noqa: E402
 
 
 def _maybe_xfail() -> None:

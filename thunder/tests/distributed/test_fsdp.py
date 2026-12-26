@@ -45,7 +45,7 @@ if TE_AVAILABLE:
 
     is_fp8_supported, fp8_support_reason = check_fp8_support()
 
-from thunder.tests.distributed.helper import (
+from thunder.tests.distributed.helper import (  # noqa: E402
     ToyModel,
     DistributedParallelTestCase,
     new_gelu,
@@ -56,7 +56,7 @@ from thunder.tests.distributed.helper import (
     run_test_no_sync_grad_accumulation,
     init_per_process_distributed,
 )
-from torch.testing._internal import common_utils
+from torch.testing._internal import common_utils  # noqa: E402
 
 
 @unittest.skipUnless(

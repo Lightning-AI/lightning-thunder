@@ -18,8 +18,8 @@ assert TRITON_AVAILABLE, (
 triton_ex: OperatorExecutor = OperatorExecutor("triton", version=triton_version)
 register_executor(triton_ex)
 
-import triton
-import triton.language as tl
+import triton  # noqa: E402
+import triton.language as tl  # noqa: E402
 
 # Temporarily borrowed from https://github.com/openai/triton
 FORWARD_NUM_STAGES = 1
@@ -629,7 +629,7 @@ def cross_entropy_checker(
     return True
 
 
-import thunder.torch as ltorch
+import thunder.torch as ltorch  # noqa: E402
 
 ce = triton_ex.register_operator("triton_crossentropy", like=ltorch.cross_entropy, fn=cross_entropy_impl)
 triton_ex.register_implementation(ltorch.cross_entropy, ce, checker=cross_entropy_checker)
