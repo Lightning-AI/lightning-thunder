@@ -17,7 +17,7 @@ hf_diffusers_unet2d_condition_model_ids = [
     "diffusers/stable-diffusion-xl-1.0-inpainting-0.1",
 ]
 
-from thunder.tests.framework import requiresCUDA
+from thunder.tests.framework import requiresCUDA  # noqa: E402
 
 
 @requiresCUDA

@@ -1,3 +1,5 @@
+from thunder.__about__ import *  # noqa: F403
+from thunder.core.trace import _set_execution_file
 from collections import defaultdict, namedtuple
 from collections.abc import Callable, Sequence
 from contextvars import ContextVar
@@ -155,9 +157,6 @@ __all__ = [
 ]
 
 
-from thunder.__about__ import *  # noqa: F403
-
-
 # TODO maybe move these aliases to the core language?
 #
 # dtype aliases
@@ -222,8 +221,6 @@ if cudnn_executor:
 
 # If set, Python programs will be written to this file before being executed, and if the
 #   the file is modified then the modified version of the program will be compiled and executed, instead.
-from thunder.core.trace import _set_execution_file
-
 set_execution_callback_file = _set_execution_file
 
 

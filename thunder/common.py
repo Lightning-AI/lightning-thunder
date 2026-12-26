@@ -529,7 +529,7 @@ def cache_get(
 # TODO Consider modeling additional calls to trace()
 # TODO RC1 Change the way this is called to be trace(langctx, inline_trace, rename_proxies...)(fn, *args, **kwargs)
 #   to separate the traced function's args and kwargs from this function's kwargs
-from thunder.core.interpreter import InterpreterLogItem, make_opaque
+from thunder.core.interpreter import InterpreterLogItem, make_opaque  # noqa: E402
 
 
 def trace(

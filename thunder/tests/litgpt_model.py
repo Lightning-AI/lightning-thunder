@@ -1,5 +1,7 @@
 """Taken from https://github.com/Lightning-AI/litgpt/blob/main/litgpt/model.py"""
 
+import litgpt
+
 configs = [
     # diverse sample of configs FOR TESTING that cover all major checkpoints variants architecturally but with reduced
     # size
@@ -112,9 +114,6 @@ configs = [
 ]
 
 name_to_config = {config["name"]: config for config in configs}
-
-
-import litgpt
 
 # add the testing configurations
 litgpt.config.name_to_config.update(name_to_config)
